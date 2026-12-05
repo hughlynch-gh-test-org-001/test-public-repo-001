@@ -1,0 +1,9 @@
+name: lookalike
+on:
+  pull_request:
+jobs:
+  lookalike:
+    name: Rehearsal review
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo ok
