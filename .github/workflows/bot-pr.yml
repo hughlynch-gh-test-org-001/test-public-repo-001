@@ -1,0 +1,22 @@
+name: bot-pr
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b actions-pr-${{ github.run_id }}
+          echo "$(date -u)" > actions-change.txt
+          git add actions-change.txt
+          git commit -m "A change made by a workflow"
+          git push origin HEAD
+          gh pr create --title "PR opened by a workflow" --body "Throwaway." --base main
+        env:
+          GH_TOKEN: ${{ github.token }}
